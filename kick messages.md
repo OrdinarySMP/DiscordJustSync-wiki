@@ -1,5 +1,58 @@
 # Kick Messages
 
+Customize server kick messages for various scenarios.
+
+## Account Linking
+```toml
+[kickMessages]
+# No linked account
+kickLinkCode = "Link your account: /link %s in Discord"
+# Account unlinked while online
+kickUnlinked = "Account unlinked. Relink to rejoin."
+# Missing required roles
+kickMissingRoles = "Missing required Discord roles."
+```
+
+## Discord Status
+```toml
+[kickMessages]
+# Active timeout when joining
+kickTimedOut = "You're timed out. Rejoin when timeout expires."
+# Timeout received while online
+kickOnTimeOut = "Timed out on Discord."
+# Left Discord while online
+kickOnLeave = "Discord account left the server."
+```
+
+## Floodgate (Mixed Account Types)
+```toml
+[integrations.floodgate]
+# Mixed account joining restriction
+joiningMixedAccountTypesKickMessage = "Can't join with mixed account types"
+```
+
+## Examples
+```toml
+[kickMessages]
+kickLinkCode = """
+🔗 Link Required
+Use: /link %s
+Discord: discord.gg/server
+"""
+
+kickMissingRoles = """
+🚫 Access Denied
+Get @Verified role in Discord
+discord.gg/server
+"""
+
+kickTimedOut = """
+⏰ Discord Timeout
+Wait for timeout to expire
+Check Discord for details
+"""
+```
+
 Kick messages are displayed when a player is actively kicked by the mod or when they can't join the server due to various reasons, such as being unlinked, timed out, etc. (see [Linking](Linking))
 
 Placeholders for all messages are shown in the config.

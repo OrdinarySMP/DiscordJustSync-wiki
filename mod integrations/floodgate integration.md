@@ -1,29 +1,56 @@
 # Floodgate Integration
 
+Enables Bedrock player support via [Floodgate](https://modrinth.com/mod/floodgate) + [Geyser](https://geysermc.org/).
 
-[Floodgate](https://modrinth.com/mod/floodgate) is a mod which you can install alongside [Geyser](https://geysermc.org/) to let players join on Bedrock edition without having a Java account.
+## Features
+- Link Java and Bedrock accounts to same Discord user
+- Control mixed account type policies
+- Separate linking and joining restrictions
+- Possible restriction bypass configuration with Discord roles
 
-You can restricted players from either linking or joining with mixed account types (meaning java and bedrock). If players are not allowed to link, they will receive the configured response if they already have an account linked and are trying to link an account of different type.
-
-Restricting mixed account types to join will automatically disconnect players with the configured kick message if another one of their linked accounts is online and of different type.
-
-Both of these options can be bypassed with a list of discord roles.
-
-
-Config snippet:
+## Configuration
 ```toml
 [integrations.floodgate]
-
+# Allow linking Java + Bedrock to same Discord user
 allowLinkingMixedAccountTypes = true
+# Roles that bypass linking restriction
+allowLinkingMixedAccountTypesBypass = ["special_role"]
+# Error message for linking restriction
+linkingMixedAccountTypesDenyMessage = "Mixed account types not allowed"
 
-allowLinkingMixedAccountTypesBypass = ["123456789", "123123"]
-
-linkingMixedAccountTypesDenyMessage = "You are not allowed to mix account types on this server"
-
-
+# Allow Java + Bedrock online simultaneously  
 allowJoiningMixedAccountTypes = true
-
-allowJoiningMixedAccountTypesBypass = []
-
-joiningMixedAccountTypesKickMessage = "You are not allowed to join with mixed account types at the same time"
+# Roles that bypass joining restriction
+allowJoiningMixedAccountTypesBypass = ["special_role"]
+# Kick message for joining restriction
+joiningMixedAccountTypesKickMessage = "Can't join with mixed account types"
 ```
+
+## Policies
+
+### Separate Account Types
+```toml
+# Users can only link one account type
+allowLinkingMixedAccountTypes = false
+# Users can only have one account type online
+allowJoiningMixedAccountTypes = false
+```
+
+### Flexible Linking
+```toml
+# Allow linking both Java and Bedrock
+allowLinkingMixedAccountTypes = true
+# But only one online at a time
+allowJoiningMixedAccountTypes = false
+```
+
+### Full Cross-Platform
+```toml
+# Allow everything
+allowLinkingMixedAccountTypes = true
+allowJoiningMixedAccountTypes = true
+```
+
+## Requirements
+- Floodgate mod installed
+- Geyser proxy configured

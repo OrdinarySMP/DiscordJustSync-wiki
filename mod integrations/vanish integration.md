@@ -1,9 +1,18 @@
 # Vanish Integration
 
-Players vanished with the [Vanish Mod](https://modrinth.com/mod/vanish) are not given away by:
-- updating the playercount to exclude vanished players
-- hide vanished players in the /list command
-- not showing disconnect messages when disconnecting while being vanished
-- not showing join messages when joining while being vanished
+Hides vanished players from Discord notifications. Requires [Vanish mod](https://modrinth.com/mod/vanish).
 
-The integration is turned on by default.
+## Features
+- No join/leave messages for vanished players
+- Exclude vanished players from player count
+- Hide vanished players in `/list` command
+
+## Configuration
+```toml
+[integrations]
+# Enabled by default when Vanish mod detected
+enableVanishIntegration = true
+```
+
+## Requirements
+- [Vanish mod](https://modrinth.com/mod/vanish) by DrexHD

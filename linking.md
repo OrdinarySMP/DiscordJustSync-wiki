@@ -1,23 +1,64 @@
-# Linking/Whitelisting
+# Account Linking
 
-The mod supports custom whitelisting via discord.
+Discord-Minecraft account connection system.
 
-## Linking Process
-By default, `linking.enableLinking` is set to true. When enabled, unlinked players attempting to join the server receive a unique code. They must use this code with the `/link code:<code>` command in Discord to connect their accounts and gain server access. This and other slash commands by the bot are local for your server and can be used in every channel (in which users have the discord permission to use them, by default all).
+## Process
+1. Player joins server without linked account
+2. Server generates unique code and kicks player with message
+3. Player uses `/link <code>` in Discord
+4. Player is checked for all required roles
+5. Accounts linked, player can join
 
-## Configuration Options
-- `linking.requiredRoles`: Set Discord role IDs required for linking permissions
-- `linking.joinRoles`: Assign specific Discord roles upon successful Minecraft login
-- `linking.renameOnJoin`: Optionally rename Discord users to match their Minecraft usernames (default: true)
-- `linking.linkCodeExpireMinutes`: Adjust link code expiration time (default: 10 min)
-- `linking.disallowTimeoutMembersToJoin`: Prevent Discord-timed-out members from joining the Minecraft server (default: true)
-- `linking.unlinkOnLeave`: Automatically unlink and kick players who leave the Discord server (default: true)
+## Configuration
+```toml
+[linking]
+# Enable linking requirement
+enableLinking = true
+# Unlink when leaving Discord
+unlinkOnLeave = true
+# Log linking events
+logLinking = false
+linkingLogChannel = "channel_id"
+# Code expiry (minutes)
+linkCodeExpireMinutes = 10
+```
 
-#### More Configuration
-You can configure additional behaviour with the [[Floodgate Integration|Mod Integrations/Floodgate Integration]]
+## Access Control
+```toml
+[linking]
+# Required Discord roles
+requiredRoles = ["role_id_1", "role_id_2"]
+# Minimum roles needed (-1 = all, 1 = any)
+requiredRolesCount = -1
+# Roles given on join
+joinRoles = ["player_role"]
+# Set Discord nick to MC name
+renameOnJoin = true
+# Block timed-out members
+disallowTimeoutMembersToJoin = true
+```
 
-## Alt Account Management
-The mod supports linking alternative accounts:
-- `linking.maxAlts`: Set a limit on the number of alt accounts per user (default is 1)
-- Main account unlink triggers alt account unlink
-- Timeouts and role changes affect all linked accounts
+## Alt Accounts
+```toml
+[linking]
+# Max alts per Discord user
+maxAlts = 1
+# Per-role limits
+[linking.maxAltsForRoles]
+"vip_role" = 2
+"staff_role" = 5
+```
+
+**Alt behavior**:
+- Share Discord user's roles/status
+- All unlinked when main unlinked
+- Timeouts affect all linked accounts
+
+## Response Messages
+```toml
+[linkResults]
+linkSuccess = "Successfully linked to %name%"
+linkNotAllowed = "Missing required roles"
+failedUnknownCode = "Unknown code"
+failedTooManyLinked = "Too many linked accounts"
+```

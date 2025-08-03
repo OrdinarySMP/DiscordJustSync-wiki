@@ -1,39 +1,41 @@
+# Discord: JustSync
+
 ## Features
-- Send minecraft chat messages to discord
-- Send discord messages to the minecraft chat
-- Webhook support
-- Commands, on discord and ingame
-- Death and advancement messages
-- whitelist through discord roles
+- Bidirectional chat sync between Discord and Minecraft
+- Webhook support with player avatars
+- Account linking with Discord role-based whitelist
+- Command execution from Discord
+- Command logging to Discord
+- Player join/leave/death/advancement messages
+- Message stacking to reduce spam
+- Player count in bot status
+- Format code protection
+- Alt account support
+- Timeout and role management integration
+- Waypoint formatting
 
-## Config
-The config file is located in `<minecraft-folder>/config/discord-js/discord-justsync.toml`,
-it will be created on first launch.
-To use the mod you must configure `botToken` with you discord bot token and 
-`serverChatChannel` with the id of the channel you want to use for the minecraft chat channel.
-Without doing so minecraft will fail to start.
+## Quick Setup
+1. Download from [Modrinth](https://modrinth.com/mod/discord-justsync)
+2. Install in server `mods/` folder
+3. Run once to generate config
+4. Configure `botToken` and `serverChatChannel` in `config/discord-js/discord-justsync.toml`
+5. Restart server
 
-## The Discord Bot
-You will have to create a Discord Bot by creating a new Application in the Discord Developer Portal.
-Enable the `SERVER MEMBERS INTENT` and the `MESSAGE CONTENT INTENT` in the bot section of your Application
-Then invite it to your discord server with Permissions to:
+**Note**: After further edits to the config simply use `/discord reload` ingame or `/reload` on discord.  
+**Required**: `botToken` and `serverChatChannel` must be configured or server won't start.
 
-- send and read messages
-- modify webhooks
-- manage nicknames (optional)
-- manage roles (optional)
+## Discord Bot Requirements
+Create bot at [Discord Developer Portal](https://discord.com/developers/applications/) or see [[how to set up]]:
+- Enable `SERVER MEMBERS INTENT` and `MESSAGE CONTENT INTENT`
+- Invite with permissions: Send Messages, Manage Webhooks, Manage Nicknames, Manage Roles
+- Never share your bot token
 
-Do that by going to the OAuth2 section's Url Generator, selecting `bot`, then selecting all required permissions or `Administrator`.
-Then copy the link and paste it in your browser and add the bot to your server.
-
-After you have done so you will be able to copy the bot's token (from the Bot Section of your Application) to put it in your config folder.
-Never reveal this token to anyone as it gives full control over the bot.
-
-## Linking
-By enabling the `linking.enableLinking` option (default: true) players will be required to link their minecraft account to a discord account.
-You can control which players can join by configuring `linking.requiredRoles` with a role id required to join the server.
-By default, a player's discord account will be renamed to their ingame name whenever they join (`linking.renameOnJoin`).
-For this to work the `manage roles` permission is required.
+## Account Linking
+Default: `linking.enableLinking = true`
+- Players get unique codes to link Discord accounts
+- Control access with `linking.requiredRoles`
+- Auto-rename Discord users to Minecraft names (`linking.renameOnJoin`)
+- Support for alt accounts (`linking.maxAlts`)
 
 ## Commands
 ### Minecraft
@@ -42,12 +44,13 @@ For this to work the `manage roles` permission is required.
 - `/discord unlink <player>` remove a link from a discord user to a minecraft account (op required)
 ### Discord
 - `/link <code>` used to link to your minecraft account
-- `/linking get` query link data for yourself
-- `/linking get <player>` query link data for other players (moderate member permission required) 
-- `/linking unlink` unlink yourself
-- `/linking unlink <player>` unlink a player (moderate members permission required)
+- `/unlink` unlink yourself
 - `/list` List the currently online players
+- `/justysnc alts` Receive list of all known alt accounts (moderate member permission required) 
+- `/justsync get <player>` query link data for other players (moderate member permission required) 
+- `/justsync unlink <player>` unlink a player (moderate members permission required)
 - `/reload` reload the config file (admin only)
+
 ### Console
 You can configure commands to be run in minecraft in the config under `commands.commandList`.
 These commands can be run by any admin or user with the `commands.opRole`.
@@ -61,8 +64,8 @@ This mod has integrations for following mods:
 - [LuckPerms](https://modrinth.com/plugin/luckperms)
 - [Floodgate/Geyser](https://geysermc.org)
 
-Checkout the details on the [[Mod Integrations]] page.
+Checkout the details on the [[mod integrations]] page.
 
 
 ## Problems and Suggestions
-If you encounter any problems or bugs or have a suggestion for this mod feel free to open an Issue on our GitHub repository.
+If you encounter any problems or bugs or have a suggestion for this mod feel free to open an Issue on our [GitHub repository](https://github.com/OrdinarySMP/DiscordJustSync) or join our [Discord server](https://discord.gg/mvvwATzjsf).
